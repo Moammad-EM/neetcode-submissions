@@ -1,0 +1,3 @@
+-- Write your query below
+SELECT e.left_operand, operator, e.right_operand, (CASE operator WHEN '<' THEN (CASE WHEN f.value < s.value THEN 'true' ELSE 'false' END) WHEN '>' THEN (CASE WHEN f.value > s.value THEN 'true' ELSE 'false' END) WHEN '=' THEN (CASE WHEN f.value = s.value THEN 'true' ELSE 'false' END) END ) AS value
+FROM variables f JOIN expressions e on (f.name = e.left_operand) JOIN variables s on (s.name = e.right_operand)
